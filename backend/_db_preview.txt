@@ -1,0 +1,31 @@
+
+=== users ===
+id	email	hashed_password	business_name	created_at
+1	test@example.com	$2b$12$GODZt.bD9adOzhy86uEEVe2eWz8Dt4a58h5VG5NkCHKlHO1Cwbo3.	?????	2026-07-24 03:34:59.558112
+2	demo@collect.brief	$2b$12$m/EXgFWrtlIH5fWVgxDXC.xwGP15orURDzLqUE21KS3bKySjeOnqO		2026-07-24 06:26:52.858818
+
+=== clients ===
+id	user_id	name	contact_email	contact_phone	memo	created_at
+1	1	Green Corp	client@example.com			2026-07-24 03:38:23.063280
+2	2	한빛카페	hanbit@cafe.com	010-1111-2222	월 정기 납품	2026-07-24 06:31:25.451614
+3	2	블루프린트 디자인	hello@blueprint.kr	010-3333-4444	로고/명함 작업	2026-07-24 06:31:25.451614
+4	2	동네마트 김사장	mart@localshop.kr	02-555-6677	포장재 납품	2026-07-24 06:31:25.451614
+5	2	솔라전기	billing@solarelec.co.kr	010-7777-8888	전기공사 하청	2026-07-24 06:31:25.451614
+
+=== invoices ===
+id	user_id	client_id	title	amount	issue_date	due_date	status	memo	created_at
+1	1	1	Jan invoice	3000000.0	2026-07-24	2026-07-14	unpaid		2026-07-24 03:38:23.103098
+2	2	2	6월 원두 납품	450000.0	2026-07-24	2026-06-19	unpaid	35일 연체	2026-07-24 06:31:25.451614
+3	2	3	브랜드 리뉴얼 1차	1200000.0	2026-07-24	2026-07-06	unpaid	18일 연체	2026-07-24 06:31:25.451614
+4	2	4	포장재 대량 주문	280000.0	2026-07-24	2026-07-14	unpaid	10일 연체	2026-07-24 06:31:25.451614
+5	2	5	배선공사 잔금	850000.0	2026-07-24	2026-07-21	unpaid	3일 연체	2026-07-24 06:31:25.451614
+6	2	2	7월 원두 납품	420000.0	2026-07-24	2026-07-28	unpaid	곧 기한	2026-07-24 06:31:25.451614
+7	2	3	명함 인쇄비	95000.0	2026-07-24	2026-07-30	unpaid	곧 기한	2026-07-24 06:31:25.451614
+8	2	4	비닐봉투 추가	65000.0	2026-07-24	2026-08-13	unpaid	여유	2026-07-24 06:31:25.451614
+9	2	5	자재비 (완납)	150000.0	2026-07-24	2026-06-14	paid	이미 입금됨	2026-07-24 06:31:25.451614
+
+=== dunning_events ===
+id	invoice_id	stage	days_overdue	subject	body	sent_to	success	error	sent_at
+1	2	final	35	(생성 실패)		hanbit@cafe.com	0	메일 생성 실패: OPENAI_API_KEY가 없습니다. backend/.env 파일에 키를 넣어주세요.	2026-07-24 07:01:26.947150
+2	3	firm	18	(생성 실패)		hello@blueprint.kr	0	메일 생성 실패: OPENAI_API_KEY가 없습니다. backend/.env 파일에 키를 넣어주세요.	2026-07-24 07:01:26.959706
+3	4	gentle	10	(생성 실패)		mart@localshop.kr	0	메일 생성 실패: OPENAI_API_KEY가 없습니다. backend/.env 파일에 키를 넣어주세요.	2026-07-24 07:01:26.967946

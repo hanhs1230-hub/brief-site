@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #e8eee8;
+  --ink: #14201a;
+  --muted: #5c6b62;
+  --panel: rgba(250, 252, 248, 0.94);
+  --line: #c5d1c7;
+  --brand: #1f6b4a;
+  --brand-deep: #0f3d2c;
+  --danger: #9b2c2c;
+  --warn: #9a6b16;
+  --shadow: 0 18px 50px rgba(20, 32, 26, 0.08);
+  --radius: 18px;
+  font-family: 'IBM Plex Sans KR', sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(31, 107, 74, 0.12), transparent 40%),
+    linear-gradient(160deg, #eef3eb 0%, #e3ebe1 45%, #dfe8e3 100%);
+}
+
+a {
+  color: var(--brand-deep);
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
